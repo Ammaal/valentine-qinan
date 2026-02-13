@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Blossom Romance | Valentine 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-bright: #fff5f7; /* Softest Pink/White */
+            --accent-soft: #ffb3c1; /* Sweet Pink */
+            --accent-vibrant: #ff4d6d; /* Bright Fuchsia Rose */
+            --text-main: #590d22; /* Deep Burgundy for Contrast */
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 77, 109, 0.2);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-bright);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .body-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-bright); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 10px; }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.1);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at center, #ffffff 0%, #fff0f3 100%);
+        }
+
+        .romantic-text {
+            background: linear-gradient(to right, #ff4d6d, #c9184a, #ff758f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .floating-petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            filter: blur(0.3px);
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .animate-spin-slow {
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+
+        .btn-elegant {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid var(--accent-vibrant);
+            color: var(--accent-vibrant);
+        }
+        .btn-elegant:hover {
+            background: var(--accent-vibrant);
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.2);
+        }
+
+        .countdown-item {
+            border-bottom: 2px solid var(--accent-soft);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="petals-container"></div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" src="lovestory.mp3" loop></audio>
+
+    <!-- Music Control Button -->
+    <button id="musicBtn" onclick="toggleMusic()" class="fixed top-6 right-6 z-50 p-3 rounded-full glass hover:scale-110 transition-transform duration-300">
+        <i id="musicIcon" data-lucide="music" class="w-6 h-6 text-pink-500"></i>
+    </button>
+
+    <!-- Intro Section -->
+    <section class="h-screen flex items-center justify-center hero-gradient px-6 relative overflow-hidden text-center">
+        <div class="z-10">
+            <p class="uppercase tracking-[0.8em] text-[10px] mb-6 text-pink-400 font-semibold fade-in">for my beloved one <p style="font-style: italic; font-size: 12px;" class="uppercase tracking-[0.2em] text-[10px] mb-6 text-pink-400 font-semibold fade-in">Qinan Gisella Darmawan</p>
+</p>
+            <h1 class="serif-font text-5xl md:text-8xl mb-8 leading-tight fade-in text-pink-900">
+                Blossoms of <br> <span class="italic romantic-text">Our Love</span>
+            </h1>
+            <div class="fade-in">
+                <button onclick="revealContent()" class="btn-elegant px-14 py-4 rounded-full text-[11px] tracking-widest uppercase hover:scale-105 transition-transform font-bold">
+                    Mulai Perjalanan
+                </button>
+            </div>
+        </div>
+        <!-- Decorative Elements -->
+        <div class="absolute top-10 left-10 w-24 h-24 border-l border-t border-pink-200"></div>
+        <div class="absolute bottom-10 right-10 w-24 h-24 border-r border-b border-pink-200"></div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-content" class="hidden opacity-0 transition-opacity duration-1000 max-w-5xl mx-auto px-6 space-y-40 pb-32">
+        
+        <!-- Chapter 1: Time -->
+        <section class="flex flex-col items-center text-center pt-20 fade-in">
+            <span class="text-pink-400 mb-4 tracking-widest text-xs font-bold">— CHAPTER I —</span>
+            <h2 class="serif-font text-4xl md:text-5xl mb-12 italic text-pink-800">Detik yang Bersemi</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-3xl">
+                <div class="glass p-8 rounded-3xl">
+                    <div id="days" class="serif-font text-4xl text-pink-600 font-bold">0</div>
+                    <div class="text-[9px] uppercase tracking-[0.2em] mt-2 text-pink-400 font-bold">Hari</div>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <div id="hours" class="serif-font text-4xl text-pink-600 font-bold">0</div>
+                    <div class="text-[9px] uppercase tracking-[0.2em] mt-2 text-pink-400 font-bold">Jam</div>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <div id="minutes" class="serif-font text-4xl text-pink-600 font-bold">0</div>
+                    <div class="text-[9px] uppercase tracking-[0.2em] mt-2 text-pink-400 font-bold">Menit</div>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <div id="seconds" class="serif-font text-4xl text-pink-600 font-bold">0</div>
+                    <div class="text-[9px] uppercase tracking-[0.2em] mt-2 text-pink-400 font-bold">Detik</div>
+                </div>
+            </div>
+            <p class="body-font text-2xl mt-12 text-pink-900/60 italic">"It's as if time is just a number since you've been around"</p>
+        </section>
+
+        <!-- Chapter 2: The Letter -->
+        <section class="grid md:grid-cols-2 gap-20 items-center fade-in">
+            <div class="order-2 md:order-1">
+                <span class="text-pink-400 mb-4 tracking-widest text-xs font-bold block">— CHAPTER II —</span>
+                <h2 class="serif-font text-4xl mb-8 text-pink-800">Pesan Dalam Kelopak</h2>
+                <div class="body-font text-xl leading-relaxed text-pink-900/80 space-y-6 italic">
+                    <p>"Perhaps the world is too noisy to hear the whisperings of my heart, so I let these lines speak for it."</p>
+                    <p>"Makasih ya qinan udah jadi warna yang paling cerahhh di kisah hidupku. Valentine ini cuma satu dari banyaknya hari yang bakal kita lalui bersama ;)"</p>
+                </div>
+                <div class="mt-12 flex items-center gap-6">
+                    <div class="h-[1px] w-16 bg-pink-400"></div>
+                    <span class="serif-font italic text-pink-600 font-bold">From My Deepest Heart -Amal</span>
+                </div>
+            </div>
+            <div class="order-1 md:order-2">
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-pink-200 blur-2xl rounded-full opacity-40 group-hover:opacity-70 transition duration-1000"></div>
+                    <div class="relative glass aspect-[4/5] rounded-[2rem] flex items-center justify-center border-pink-200 overflow-hidden">
+                         <img src="Art.jpg" alt="Foto Kenangan" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 3: The Gallery -->
+        <section class="fade-in">
+            <div class="text-center mb-16">
+                <span class="text-pink-400 mb-4 tracking-widest text-xs font-bold">— CHAPTER III —</span>
+                <h2 class="serif-font text-4xl italic text-pink-800">Frame of Hope</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="h-[400px] glass rounded-[2rem] overflow-hidden transition-all duration-700 hover:scale-[1.03] group relative">
+                    <img src="4.jpg" alt="First Moment" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+                <div class="h-[400px] glass rounded-[2rem] overflow-hidden transition-all duration-700 hover:scale-[1.03] transform md:translate-y-12 relative">
+                    <img src="2.jpg" alt="Togetherness" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+                <div class="h-[400px] glass rounded-[2rem] overflow-hidden transition-all duration-700 hover:scale-[1.03] relative">
+                    <img src="3.jpg" alt="Eternal Hope" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+            </div>
+        </section>
+
+        <!-- The Proposition -->
+        <section class="glass p-16 md:p-32 rounded-[4rem] text-center border-pink-100 fade-in">
+            <div id="proposal-box">
+                <h2 class="serif-font text-4xl md:text-6xl mb-14 leading-snug text-pink-900">Will you be my <br><span class="romantic-text">Valentine</span> this year?</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-10 relative" id="actions">
+                    <button id="yesBtn" onclick="handleYes()" class="px-20 py-5 rounded-full text-[12px] tracking-[0.2em] uppercase bg-pink-500 text-white font-bold shadow-xl hover:bg-pink-600 transition-all transform active:scale-95">
+                        YES, I WILL
+                    </button>
+                    <button id="noBtn" onmouseover="elude()" class="px-14 py-4 rounded-full text-[11px] tracking-widest uppercase border border-pink-200 text-pink-400 transition-all duration-500">
+                        Maybe No
+                    </button>
+                </div>
+            </div>
+            <div id="accepted" class="hidden">
+                <h2 class="serif-font text-5xl md:text-7xl romantic-text mb-8">For the Eternity of our Love.</h2>
+                <p class="body-font text-2xl italic text-pink-900/60">"I love you with every beat of my heart"</p>
+                <div class="mt-14 flex justify-center gap-8">
+                    <i data-lucide="heart" class="text-pink-300 fill-pink-300 w-5 h-5"></i>
+                    <i data-lucide="heart" class="text-pink-500 fill-pink-500 w-8 h-8 animate-pulse"></i>
+                    <i data-lucide="heart" class="text-pink-300 fill-pink-300 w-5 h-5"></i>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-20 border-t border-pink-100 text-pink-300 text-[9px] tracking-[0.6em] uppercase">
+        Handcrafted for your special one &bull; 2026
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Reveal Main Content
+        function revealContent() {
+            const main = document.getElementById('main-content');
+            main.classList.remove('hidden');
+            setTimeout(() => {
+                main.style.opacity = '1';
+                main.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+            startTimer();
+            toggleMusic(true); // Auto-play music on start
+        }
+
+        // Music Control
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function toggleMusic(forcePlay = false) {
+            if (forcePlay || !isPlaying) {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    musicIcon.setAttribute('class', 'w-6 h-6 text-pink-500 animate-spin-slow'); // Spin effect
+                    // Change icon to pause maybe? Or just keep spinning music note
+                }).catch(err => console.log("Audio autoplay blocked", err));
+            } else {
+                bgMusic.pause();
+                isPlaying = false;
+                musicIcon.setAttribute('class', 'w-6 h-6 text-pink-500'); // Stop spin
+            }
+        }
+
+        // Observer for Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Autoplay Logic - Try to play on load, fallback to first click
+        window.addEventListener('load', () => {
+            // Attempt to play immediately
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isPlaying = true;
+                    musicIcon.setAttribute('class', 'w-6 h-6 text-pink-500 animate-spin-slow');
+                }).catch(error => {
+                    // Auto-play was prevented by browser policy
+                    console.log("Autoplay blocked. Waiting for user interaction.");
+                    // Fallback: Play on first interaction
+                    const startAudio = () => {
+                        toggleMusic(true);
+                        document.removeEventListener('click', startAudio);
+                        document.removeEventListener('touchstart', startAudio);
+                    };
+                    document.addEventListener('click', startAudio);
+                    document.addEventListener('touchstart', startAudio);
+                });
+            }
+        });
+
+        // Petals Effect (Bright Pink Mix) -> Keep existing code below
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('floating-petal');
+            
+            const colors = ['#ff4d6d', '#ffb3c1', '#ff758f', '#ff85a1', '#ffffff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            petal.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05))"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+            
+            petal.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 6 + 8;
+            petal.style.animationDuration = duration + 's';
+            petal.style.width = (Math.random() * 8 + 12) + 'px';
+            
+            document.getElementById('petals-container').appendChild(petal);
+            setTimeout(() => petal.remove(), duration * 1000);
+        }
+        setInterval(createPetal, 600);
+
+        // Timer
+        function startTimer() {
+            const startDate = new Date("December 27, 2024 23:00:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = now - startDate;
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('minutes').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seconds').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }, 1000);
+        }
+
+        // Elusive Button
+        function elude() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 250);
+            const y = Math.random() * (window.innerHeight - 150);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.zIndex = '100';
+            btn.style.borderColor = '#ff4d6d';
+            btn.style.backgroundColor = 'white';
+        }
+
+        function handleYes() {
+            document.getElementById('proposal-box').style.display = 'none';
+            const accepted = document.getElementById('accepted');
+            accepted.classList.remove('hidden');
+            accepted.classList.add('fade-in', 'visible');
+            for(let i=0; i<60; i++) setTimeout(createPetal, i * 60);
+        }
+    </script>
+</body>
+</html>
